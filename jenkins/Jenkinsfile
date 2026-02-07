@@ -33,7 +33,7 @@ pipeline {
         stage('build docker image') {
             steps {
                 dir('dockerfile') {
-                    sh 'docker build -t alex198704/jenkins-images:0.2 .'
+                    sh 'docker build -t alex198704/jenkins-images:0.3 .'
                 }
             }
         }
@@ -42,14 +42,14 @@ pipeline {
                 withDockerRegistry(credentialsId: 'dockerhub_jenkins_melnikov', 
                 url: 'https://index.docker.io/v1/') {
                     sh '''
-                        docker push alex198704/jenkins-images:0.2
+                        docker push alex198704/jenkins-images:0.3
                         '''
                 }
             }
         }
         stage('delete docker image locally') {
             steps{
-                sh 'docker rmi alex198704/jenkins-images:0.2'
+                sh 'docker rmi alex198704/jenkins-images:0.3'
             }
         }
     }
